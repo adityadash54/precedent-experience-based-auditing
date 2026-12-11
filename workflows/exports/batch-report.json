@@ -1,0 +1,927 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-12-11T06:03:36.204Z",
+  "workflow": {
+    "id": "2923bfff-bcaa-4adf-87af-db8cb7cb4312",
+    "name": "Expense Audit - Batch Report",
+    "description": "Code-only report for one audited batch: decision counts, human-review queue, eval accuracy against the truth table with 95% lower bounds, clause recall, false alarms, consistency (same rule, same outcome) and agreement with the previous run. Saves a row to expense_audit_reports.",
+    "workspaceId": "baf00555-853b-45d9-8c11-c4c0199aa78a",
+    "folderPath": "/"
+  },
+  "state": {
+    "blocks": {
+      "198e7ee3-92b2-484d-9c99-19638aefa964": {
+        "id": "198e7ee3-92b2-484d-9c99-19638aefa964",
+        "type": "start_trigger",
+        "name": "Start",
+        "position": {
+          "x": 150,
+          "y": 192
+        },
+        "subBlocks": {
+          "inputFormat": {
+            "id": "inputFormat",
+            "type": "input-format",
+            "value": [
+              {
+                "id": "0a82573a-ad2f-467d-85d4-d083b639e5e8",
+                "name": "batch_id",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runMetadata": {
+            "id": "runMetadata",
+            "type": "switch",
+            "value": null
+          }
+        },
+        "outputs": {
+          "files": {
+            "type": "file[]",
+            "description": "User uploaded files"
+          },
+          "input": {
+            "type": "string",
+            "description": "Primary user input or message"
+          },
+          "batch_id": {
+            "type": "string",
+            "description": "Field from input format"
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "Conversation thread identifier"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {},
+        "locked": false
+      },
+      "a92cdad5-7410-41ff-ac88-8b0ff4e74cdb": {
+        "id": "a92cdad5-7410-41ff-ac88-8b0ff4e74cdb",
+        "type": "table_v2",
+        "name": "Load Lines",
+        "position": {
+          "x": 580,
+          "y": 162
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": null
+          },
+          "rows": {
+            "id": "rows",
+            "type": "code",
+            "value": null
+          },
+          "limit": {
+            "id": "limit",
+            "type": "short-input",
+            "value": 1000
+          },
+          "order": {
+            "id": "order",
+            "type": "short-input",
+            "value": null
+          },
+          "rowId": {
+            "id": "rowId",
+            "type": "short-input",
+            "value": null
+          },
+          "cursor": {
+            "id": "cursor",
+            "type": "short-input",
+            "value": null
+          },
+          "filter": {
+            "id": "filter",
+            "type": "code",
+            "value": null
+          },
+          "eventType": {
+            "id": "eventType",
+            "type": "dropdown",
+            "value": null
+          },
+          "operation": {
+            "id": "operation",
+            "type": "dropdown",
+            "value": "query_rows"
+          },
+          "sortBuilder": {
+            "id": "sortBuilder",
+            "type": "sort-builder",
+            "value": null
+          },
+          "watchColumns": {
+            "id": "watchColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "filterBuilder": {
+            "id": "filterBuilder",
+            "type": "filter-builder",
+            "value": {
+              "all": [
+                {
+                  "op": "eq",
+                  "field": "batch_id",
+                  "value": "<start.batch_id>"
+                }
+              ]
+            }
+          },
+          "manualTableId": {
+            "id": "manualTableId",
+            "type": "short-input",
+            "value": null
+          },
+          "outputColumns": {
+            "id": "outputColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "tableSelector": {
+            "id": "tableSelector",
+            "type": "table-selector",
+            "value": "tbl_a66efcf7bc554077bad41ad1642c76d8"
+          },
+          "includeHeaders": {
+            "id": "includeHeaders",
+            "type": "switch",
+            "value": null
+          },
+          "triggerInstructions": {
+            "id": "triggerInstructions",
+            "type": "text",
+            "value": null
+          },
+          "manualConflictColumn": {
+            "id": "manualConflictColumn",
+            "type": "short-input",
+            "value": null
+          },
+          "conflictColumnSelector": {
+            "id": "conflictColumnSelector",
+            "type": "column-selector",
+            "value": null
+          }
+        },
+        "outputs": {
+          "rows": {
+            "type": "array",
+            "description": "Query result rows"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Limit used in the query"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether the query succeeded"
+          },
+          "rowCount": {
+            "type": "number",
+            "description": "Number of rows returned"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true,
+            "description": "Cursor to fetch the next page, or null on the last page"
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Total rows matching the predicate (computed on the first page only)"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {
+          "canonicalModes": {
+            "tableId": "basic",
+            "sortInput": "basic",
+            "filterInput": "basic",
+            "conflictColumn": "basic"
+          }
+        },
+        "locked": false
+      },
+      "54308633-68da-440e-9523-c5f5219419a3": {
+        "id": "54308633-68da-440e-9523-c5f5219419a3",
+        "type": "table_v2",
+        "name": "Load Truth",
+        "position": {
+          "x": 1010,
+          "y": 162
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": null
+          },
+          "rows": {
+            "id": "rows",
+            "type": "code",
+            "value": null
+          },
+          "limit": {
+            "id": "limit",
+            "type": "short-input",
+            "value": 1000
+          },
+          "order": {
+            "id": "order",
+            "type": "short-input",
+            "value": null
+          },
+          "rowId": {
+            "id": "rowId",
+            "type": "short-input",
+            "value": null
+          },
+          "cursor": {
+            "id": "cursor",
+            "type": "short-input",
+            "value": null
+          },
+          "filter": {
+            "id": "filter",
+            "type": "code",
+            "value": null
+          },
+          "eventType": {
+            "id": "eventType",
+            "type": "dropdown",
+            "value": null
+          },
+          "operation": {
+            "id": "operation",
+            "type": "dropdown",
+            "value": "query_rows"
+          },
+          "sortBuilder": {
+            "id": "sortBuilder",
+            "type": "sort-builder",
+            "value": null
+          },
+          "watchColumns": {
+            "id": "watchColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "filterBuilder": {
+            "id": "filterBuilder",
+            "type": "filter-builder",
+            "value": {
+              "all": [
+                {
+                  "op": "eq",
+                  "field": "batch_id",
+                  "value": "<start.batch_id>"
+                }
+              ]
+            }
+          },
+          "manualTableId": {
+            "id": "manualTableId",
+            "type": "short-input",
+            "value": null
+          },
+          "outputColumns": {
+            "id": "outputColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "tableSelector": {
+            "id": "tableSelector",
+            "type": "table-selector",
+            "value": "tbl_2c35e68ffd174df5b79156a22a630436"
+          },
+          "includeHeaders": {
+            "id": "includeHeaders",
+            "type": "switch",
+            "value": null
+          },
+          "triggerInstructions": {
+            "id": "triggerInstructions",
+            "type": "text",
+            "value": null
+          },
+          "manualConflictColumn": {
+            "id": "manualConflictColumn",
+            "type": "short-input",
+            "value": null
+          },
+          "conflictColumnSelector": {
+            "id": "conflictColumnSelector",
+            "type": "column-selector",
+            "value": null
+          }
+        },
+        "outputs": {
+          "rows": {
+            "type": "array",
+            "description": "Query result rows"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Limit used in the query"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether the query succeeded"
+          },
+          "rowCount": {
+            "type": "number",
+            "description": "Number of rows returned"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true,
+            "description": "Cursor to fetch the next page, or null on the last page"
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Total rows matching the predicate (computed on the first page only)"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {
+          "canonicalModes": {
+            "tableId": "basic",
+            "sortInput": "basic",
+            "filterInput": "basic",
+            "conflictColumn": "basic"
+          }
+        },
+        "locked": false
+      },
+      "9f6dc96e-0d4c-4b80-839b-e560260aa154": {
+        "id": "9f6dc96e-0d4c-4b80-839b-e560260aa154",
+        "type": "table_v2",
+        "name": "Load Previous",
+        "position": {
+          "x": 1440,
+          "y": 150
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": null
+          },
+          "rows": {
+            "id": "rows",
+            "type": "code",
+            "value": null
+          },
+          "limit": {
+            "id": "limit",
+            "type": "short-input",
+            "value": 1
+          },
+          "order": {
+            "id": "order",
+            "type": "short-input",
+            "value": null
+          },
+          "rowId": {
+            "id": "rowId",
+            "type": "short-input",
+            "value": null
+          },
+          "cursor": {
+            "id": "cursor",
+            "type": "short-input",
+            "value": null
+          },
+          "filter": {
+            "id": "filter",
+            "type": "code",
+            "value": null
+          },
+          "eventType": {
+            "id": "eventType",
+            "type": "dropdown",
+            "value": null
+          },
+          "operation": {
+            "id": "operation",
+            "type": "dropdown",
+            "value": "query_rows"
+          },
+          "sortBuilder": {
+            "id": "sortBuilder",
+            "type": "sort-builder",
+            "value": [
+              {
+                "column": "created_at",
+                "direction": "desc"
+              }
+            ]
+          },
+          "watchColumns": {
+            "id": "watchColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "filterBuilder": {
+            "id": "filterBuilder",
+            "type": "filter-builder",
+            "value": {
+              "all": [
+                {
+                  "op": "eq",
+                  "field": "batch_id",
+                  "value": "<start.batch_id>"
+                }
+              ]
+            }
+          },
+          "manualTableId": {
+            "id": "manualTableId",
+            "type": "short-input",
+            "value": null
+          },
+          "outputColumns": {
+            "id": "outputColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "tableSelector": {
+            "id": "tableSelector",
+            "type": "table-selector",
+            "value": "tbl_1c4455402778487d888cf67fe7ee81ee"
+          },
+          "includeHeaders": {
+            "id": "includeHeaders",
+            "type": "switch",
+            "value": null
+          },
+          "triggerInstructions": {
+            "id": "triggerInstructions",
+            "type": "text",
+            "value": null
+          },
+          "manualConflictColumn": {
+            "id": "manualConflictColumn",
+            "type": "short-input",
+            "value": null
+          },
+          "conflictColumnSelector": {
+            "id": "conflictColumnSelector",
+            "type": "column-selector",
+            "value": null
+          }
+        },
+        "outputs": {
+          "rows": {
+            "type": "array",
+            "description": "Query result rows"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Limit used in the query"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether the query succeeded"
+          },
+          "rowCount": {
+            "type": "number",
+            "description": "Number of rows returned"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true,
+            "description": "Cursor to fetch the next page, or null on the last page"
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Total rows matching the predicate (computed on the first page only)"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {
+          "canonicalModes": {
+            "tableId": "basic",
+            "sortInput": "basic",
+            "filterInput": "basic",
+            "conflictColumn": "basic"
+          }
+        },
+        "locked": false
+      },
+      "ea320afc-1f3a-4ad3-9024-bf674961edf2": {
+        "id": "ea320afc-1f3a-4ad3-9024-bf674961edf2",
+        "type": "function",
+        "name": "Compute Report",
+        "position": {
+          "x": 1870,
+          "y": 174
+        },
+        "subBlocks": {
+          "code": {
+            "id": "code",
+            "type": "code",
+            "value": "// Batch report: counts, eval accuracy (Wilson 95% lower bound), clause recall,\n// false alarms, within-run consistency and agreement with the previous run.\nconst batchId = <start.batch_id>;\nconst lines = (<loadlines.rows> || []).map((r) => r.data);\nconst truthRows = (<loadtruth.rows> || []).map((r) => r.data);\nconst prevRow = ((<loadprevious.rows> || [])[0] || {}).data || null;\n\nconst parse = (v) => {\n  if (v == null || v === '') return null;\n  if (typeof v === 'object') return v;\n  try { return JSON.parse(v); } catch (e) { return null; }\n};\nconst clausesOf = (s) => Array.from(new Set(String(s || '').match(/EXP-\\d+\\.\\d+|PREC-\\d+/g) || [])).sort();\nconst SEV = { APPROVE: 0, FLAG: 1, REJECT: 2 };\nconst wilsonLower = (k, n) => {\n  if (!n) return null;\n  const z = 1.96, p = k / n;\n  const lb = (p + (z * z) / (2 * n) - z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / (1 + (z * z) / n);\n  return Number(lb.toFixed(3));\n};\n\nconst audited = lines.filter((l) => l.audit_decision);\nconst counts = { APPROVE: 0, FLAG: 0, REJECT: 0 };\nlet needsHuman = 0, round2 = 0, criticObjected = 0, validatorErrors = 0, severityMismatch = 0;\nconst decisions = {};\nconst findingIndex = {}; // key -> { outcome -> [line_id] }\nconst humanQueue = [];\n\nfor (const l of audited) {\n  const rec = parse(l.audit_record) || {};\n  decisions[l.line_id] = l.audit_decision;\n  counts[l.audit_decision] = (counts[l.audit_decision] || 0) + 1;\n  if (rec.needs_human) { needsHuman++; humanQueue.push({ line_id: l.line_id, reason: String(rec.reason || '').slice(0, 300) }); }\n  if (rec.rounds === 2) round2++;\n  const c1 = rec.critic && rec.critic.round1;\n  if (c1 && c1.status !== 'converged') criticObjected++;\n  const v = rec.validation || {};\n  if ((v.round1 || []).length) validatorErrors++;\n  const findings = rec.findings || [];\n  if (!rec.needs_human) {\n    const maxSev = findings.reduce((m, f) => Math.max(m, SEV[f.outcome] ?? 0), 0);\n    if (maxSev !== SEV[l.audit_decision]) severityMismatch++;\n  }\n  const req = rec.required_findings || [];\n  for (const f of findings) {\n    const codeMatch = req.find((r) => r.clause === f.clause);\n    const key = [f.clause, codeMatch ? codeMatch.condition : 'judgement', f.precedent || ''].join('|');\n    findingIndex[key] = findingIndex[key] || {};\n    (findingIndex[key][f.outcome] = findingIndex[key][f.outcome] || []).push(l.line_id);\n  }\n}\n\n// Consistency: one rule (clause + condition + precedent) must always lead to one outcome.\nconst inconsistencies = [];\nfor (const [key, byOutcome] of Object.entries(findingIndex)) {\n  if (Object.keys(byOutcome).length > 1) inconsistencies.push({ rule: key, outcomes: byOutcome });\n}\n\n// Eval against truth (truth is never shown to the auditing agents).\nconst truth = {};\nfor (const t of truthRows) truth[t.line_id] = t;\nconst byCase = {};\nlet correct = 0, scored = 0, expClauses = 0, foundClauses = 0, falseAlarms = 0, cleanN = 0;\nconst misses = [];\nfor (const l of audited) {\n  const t = truth[l.line_id];\n  if (!t) continue;\n  scored++;\n  const ok = t.expected_decision === l.audit_decision;\n  if (ok) correct++;\n  const ct = t.case_type || 'unknown';\n  byCase[ct] = byCase[ct] || { n: 0, correct: 0 };\n  byCase[ct].n++; if (ok) byCase[ct].correct++;\n  const exp = clausesOf(t.expected_clauses), got = clausesOf(l.audit_cited);\n  const missing = exp.filter((c) => !got.includes(c));\n  expClauses += exp.length; foundClauses += exp.length - missing.length;\n  if (ct === 'clean') { cleanN++; if (l.audit_decision !== 'APPROVE') falseAlarms++; }\n  if (!ok || missing.length) {\n    misses.push({ line_id: l.line_id, case_type: ct, expected: t.expected_decision, got: l.audit_decision, expected_clauses: exp, cited: got, missing_clauses: missing, description: t.description });\n  }\n}\nfor (const c of Object.values(byCase)) { c.accuracy = Number((c.correct / c.n).toFixed(3)); c.lower_95 = wilsonLower(c.correct, c.n); }\n\n// Stability against the previous report for this batch.\nlet previous = null;\nif (prevRow) {\n  const prevDec = parse(prevRow.decisions) || {};\n  const common = Object.keys(decisions).filter((id) => prevDec[id]);\n  const changed = common.filter((id) => prevDec[id] !== decisions[id]).map((id) => ({ line_id: id, before: prevDec[id], now: decisions[id] }));\n  previous = { report_id: prevRow.report_id, compared: common.length, agreement: common.length ? Number(((common.length - changed.length) / common.length).toFixed(3)) : null, agreement_lower_95: wilsonLower(common.length - changed.length, common.length), changed };\n}\n\nconst metrics = {\n  batch_id: batchId,\n  lines: lines.length,\n  audited: audited.length,\n  not_audited: lines.filter((l) => !l.audit_decision).map((l) => l.line_id),\n  decisions: counts,\n  needs_human: needsHuman,\n  human_queue: humanQueue,\n  critic_objected_round1: criticObjected,\n  went_to_round2: round2,\n  validator_errors_round1: validatorErrors,\n  decision_not_most_severe_finding: severityMismatch,\n  eval: scored ? {\n    scored,\n    accuracy: Number((correct / scored).toFixed(3)),\n    accuracy_lower_95: wilsonLower(correct, scored),\n    by_case_type: byCase,\n    clause_recall: expClauses ? Number((foundClauses / expClauses).toFixed(3)) : null,\n    false_alarms_on_clean: falseAlarms,\n    clean_lines: cleanN,\n    misses,\n  } : null,\n  consistency: { rules_seen: Object.keys(findingIndex).length, inconsistent_rules: inconsistencies.length },\n  previous_run: previous,\n};\nconst now = new Date().toISOString();\nreturn {\n  report_id: `RPT-${batchId}-${now.replace(/[-:.TZ]/g, '').slice(0, 14)}`,\n  batch_id: batchId,\n  created_at: now,\n  metrics,\n  decisions,\n  inconsistencies,\n};\n"
+          },
+          "language": {
+            "id": "language",
+            "type": "dropdown",
+            "value": "javascript"
+          },
+          "sandboxId": {
+            "id": "sandboxId",
+            "type": "combobox",
+            "value": null
+          },
+          "secretScope": {
+            "id": "secretScope",
+            "type": "dropdown",
+            "value": "all"
+          },
+          "mountedSecrets": {
+            "id": "mountedSecrets",
+            "type": "dropdown",
+            "value": null
+          }
+        },
+        "outputs": {
+          "files": {
+            "type": "file[]",
+            "description": "Files the code wrote to /tmp/sim/outputs, ready to attach or upload downstream"
+          },
+          "result": {
+            "type": "json",
+            "mayBeText": true,
+            "description": "Structured result emitted by the executed code"
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Console log output and debug messages from function execution"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {},
+        "locked": false
+      },
+      "8cb3d7bf-6f4f-43ea-a82b-19a821677000": {
+        "id": "8cb3d7bf-6f4f-43ea-a82b-19a821677000",
+        "type": "table_v2",
+        "name": "Save Report",
+        "position": {
+          "x": 2300,
+          "y": 150
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": "{\n  \"report_id\": \"<computereport.result.report_id>\",\n  \"batch_id\": \"<computereport.result.batch_id>\",\n  \"created_at\": \"<computereport.result.created_at>\",\n  \"metrics\": <computereport.result.metrics>,\n  \"decisions\": <computereport.result.decisions>,\n  \"inconsistencies\": <computereport.result.inconsistencies>\n}"
+          },
+          "rows": {
+            "id": "rows",
+            "type": "code",
+            "value": null
+          },
+          "limit": {
+            "id": "limit",
+            "type": "short-input",
+            "value": null
+          },
+          "order": {
+            "id": "order",
+            "type": "short-input",
+            "value": null
+          },
+          "rowId": {
+            "id": "rowId",
+            "type": "short-input",
+            "value": null
+          },
+          "cursor": {
+            "id": "cursor",
+            "type": "short-input",
+            "value": null
+          },
+          "filter": {
+            "id": "filter",
+            "type": "code",
+            "value": null
+          },
+          "eventType": {
+            "id": "eventType",
+            "type": "dropdown",
+            "value": null
+          },
+          "operation": {
+            "id": "operation",
+            "type": "dropdown",
+            "value": "insert_row"
+          },
+          "sortBuilder": {
+            "id": "sortBuilder",
+            "type": "sort-builder",
+            "value": null
+          },
+          "watchColumns": {
+            "id": "watchColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "filterBuilder": {
+            "id": "filterBuilder",
+            "type": "filter-builder",
+            "value": null
+          },
+          "manualTableId": {
+            "id": "manualTableId",
+            "type": "short-input",
+            "value": null
+          },
+          "outputColumns": {
+            "id": "outputColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "tableSelector": {
+            "id": "tableSelector",
+            "type": "table-selector",
+            "value": "tbl_1c4455402778487d888cf67fe7ee81ee"
+          },
+          "includeHeaders": {
+            "id": "includeHeaders",
+            "type": "switch",
+            "value": null
+          },
+          "triggerInstructions": {
+            "id": "triggerInstructions",
+            "type": "text",
+            "value": null
+          },
+          "manualConflictColumn": {
+            "id": "manualConflictColumn",
+            "type": "short-input",
+            "value": null
+          },
+          "conflictColumnSelector": {
+            "id": "conflictColumnSelector",
+            "type": "column-selector",
+            "value": null
+          }
+        },
+        "outputs": {
+          "row": {
+            "type": "json",
+            "description": "Inserted row data"
+          },
+          "message": {
+            "type": "string",
+            "description": "Status message"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether row was inserted"
+          },
+          "ignoredColumns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keys of the written data that name no column of the table, which the write dropped. Empty when every key matched a column."
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {
+          "canonicalModes": {
+            "tableId": "basic",
+            "sortInput": "basic",
+            "filterInput": "basic",
+            "conflictColumn": "basic"
+          }
+        },
+        "locked": false
+      },
+      "4b4e8e75-c909-4a11-95ec-e6723ef5beb3": {
+        "id": "4b4e8e75-c909-4a11-95ec-e6723ef5beb3",
+        "type": "response",
+        "name": "Result",
+        "position": {
+          "x": 2730,
+          "y": 190
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": "{\n  \"report_id\": \"<computereport.result.report_id>\",\n  \"metrics\": <computereport.result.metrics>,\n  \"inconsistencies\": <computereport.result.inconsistencies>\n}"
+          },
+          "status": {
+            "id": "status",
+            "type": "short-input",
+            "value": null
+          },
+          "headers": {
+            "id": "headers",
+            "type": "table",
+            "value": null
+          },
+          "dataMode": {
+            "id": "dataMode",
+            "type": "dropdown",
+            "value": "json"
+          },
+          "builderData": {
+            "id": "builderData",
+            "type": "response-format",
+            "value": null
+          }
+        },
+        "outputs": {
+          "data": {
+            "type": "json",
+            "description": "Response data"
+          },
+          "status": {
+            "type": "number",
+            "description": "HTTP status code"
+          },
+          "headers": {
+            "type": "json",
+            "description": "Response headers"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {},
+        "locked": false
+      }
+    },
+    "edges": [
+      {
+        "id": "8d62f8e6-60ee-4dd5-9268-9752e073df77",
+        "source": "ea320afc-1f3a-4ad3-9024-bf674961edf2",
+        "target": "8cb3d7bf-6f4f-43ea-a82b-19a821677000",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "463d4498-5f7e-4362-993f-b91b28bcd37e",
+        "source": "a92cdad5-7410-41ff-ac88-8b0ff4e74cdb",
+        "target": "54308633-68da-440e-9523-c5f5219419a3",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "07b8d1d3-acd4-49c1-be57-eee1e42af2a4",
+        "source": "9f6dc96e-0d4c-4b80-839b-e560260aa154",
+        "target": "ea320afc-1f3a-4ad3-9024-bf674961edf2",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "d61fdd46-7113-4859-850c-8b692e525fdc",
+        "source": "54308633-68da-440e-9523-c5f5219419a3",
+        "target": "9f6dc96e-0d4c-4b80-839b-e560260aa154",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "1340a1fe-6f63-46e0-8d47-da71224640cf",
+        "source": "8cb3d7bf-6f4f-43ea-a82b-19a821677000",
+        "target": "4b4e8e75-c909-4a11-95ec-e6723ef5beb3",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "f3b73e58-c5af-4922-9214-bb7bb7ff0ff9",
+        "source": "198e7ee3-92b2-484d-9c99-19638aefa964",
+        "target": "a92cdad5-7410-41ff-ac88-8b0ff4e74cdb",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      }
+    ],
+    "loops": {},
+    "parallels": {},
+    "variables": {},
+    "metadata": {
+      "name": "Expense Audit - Batch Report",
+      "description": "Code-only report for one audited batch: decision counts, human-review queue, eval accuracy against the truth table with 95% lower bounds, clause recall, false alarms, consistency (same rule, same outcome) and agreement with the previous run. Saves a row to expense_audit_reports.",
+      "exportedAt": "2026-12-11T06:03:36.204Z"
+    }
+  },
+  "referenceManifest": {
+    "version": 1,
+    "references": [
+      {
+        "kind": "table",
+        "sourceId": "tbl_a66efcf7bc554077bad41ad1642c76d8",
+        "required": false,
+        "occurrences": [
+          {
+            "blockId": "a92cdad5-7410-41ff-ac88-8b0ff4e74cdb",
+            "subBlockKey": "tableSelector",
+            "valuePath": [],
+            "positions": [
+              0
+            ],
+            "encoding": "scalar"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "sourceId": "tbl_2c35e68ffd174df5b79156a22a630436",
+        "required": false,
+        "occurrences": [
+          {
+            "blockId": "54308633-68da-440e-9523-c5f5219419a3",
+            "subBlockKey": "tableSelector",
+            "valuePath": [],
+            "positions": [
+              0
+            ],
+            "encoding": "scalar"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "sourceId": "tbl_1c4455402778487d888cf67fe7ee81ee",
+        "required": false,
+        "occurrences": [
+          {
+            "blockId": "9f6dc96e-0d4c-4b80-839b-e560260aa154",
+            "subBlockKey": "tableSelector",
+            "valuePath": [],
+            "positions": [
+              0
+            ],
+            "encoding": "scalar"
+          },
+          {
+            "blockId": "8cb3d7bf-6f4f-43ea-a82b-19a821677000",
+            "subBlockKey": "tableSelector",
+            "valuePath": [],
+            "positions": [
+              0
+            ],
+            "encoding": "scalar"
+          }
+        ]
+      }
+    ]
+  }
+}

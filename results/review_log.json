@@ -1,0 +1,13 @@
+[
+ {
+  "line_id": "A-074",
+  "precedent_id": "PREC-001",
+  "batch_id": "A-2026-11",
+  "auto_decision": "FLAG",
+  "review_id": "REV-A-074-20261210032608",
+  "note": "Client dinners over $100 per head are fine if the attendee list is attached",
+  "reviewer": "Finance reviewer",
+  "final_decision": "APPROVE",
+  "reviewed_at": "2026-12-10T03:26:08.494Z"
+ }
+]

@@ -1,0 +1,30 @@
+{
+  "columns": [
+    {
+      "name": "report_id",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "name": "batch_id",
+      "type": "string"
+    },
+    {
+      "name": "created_at",
+      "type": "string"
+    },
+    {
+      "name": "metrics",
+      "type": "json"
+    },
+    {
+      "name": "decisions",
+      "type": "json"
+    },
+    {
+      "name": "inconsistencies",
+      "type": "json"
+    }
+  ]
+}

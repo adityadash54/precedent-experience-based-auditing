@@ -1,0 +1,693 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-12-11T06:03:37.068Z",
+  "workflow": {
+    "id": "e4651a2b-7136-48fb-9dcf-83d8f7885c2a",
+    "name": "Expense Audit - Demo Reset",
+    "description": "Puts the live demo back to its starting point: removes precedents and review log entries learned from the demo lines (DA-xx, DB-xx) and clears the audit results on batches DEMO-A and DEMO-B. Never touches Team A, Team B or PREC-001.",
+    "workspaceId": "baf00555-853b-45d9-8c11-c4c0199aa78a",
+    "folderPath": "/"
+  },
+  "state": {
+    "blocks": {
+      "4aafff44-c8a7-4735-8dad-af9347540db9": {
+        "id": "4aafff44-c8a7-4735-8dad-af9347540db9",
+        "type": "start_trigger",
+        "name": "Start",
+        "position": {
+          "x": 150,
+          "y": 192
+        },
+        "subBlocks": {
+          "inputFormat": {
+            "id": "inputFormat",
+            "type": "input-format",
+            "value": [
+              {
+                "id": "7481d837-e90d-441f-b61b-eaab144732aa",
+                "name": "note",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runMetadata": {
+            "id": "runMetadata",
+            "type": "switch",
+            "value": null
+          }
+        },
+        "outputs": {
+          "note": {
+            "type": "string",
+            "description": "Field from input format"
+          },
+          "files": {
+            "type": "file[]",
+            "description": "User uploaded files"
+          },
+          "input": {
+            "type": "string",
+            "description": "Primary user input or message"
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "Conversation thread identifier"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {},
+        "locked": false
+      },
+      "f10aad76-c670-4b7b-b252-e8b865e2fc2e": {
+        "id": "f10aad76-c670-4b7b-b252-e8b865e2fc2e",
+        "type": "table_v2",
+        "name": "Remove Demo Precedents",
+        "position": {
+          "x": 580,
+          "y": 150
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": null
+          },
+          "rows": {
+            "id": "rows",
+            "type": "code",
+            "value": null
+          },
+          "limit": {
+            "id": "limit",
+            "type": "short-input",
+            "value": 100
+          },
+          "order": {
+            "id": "order",
+            "type": "short-input",
+            "value": null
+          },
+          "rowId": {
+            "id": "rowId",
+            "type": "short-input",
+            "value": null
+          },
+          "cursor": {
+            "id": "cursor",
+            "type": "short-input",
+            "value": null
+          },
+          "filter": {
+            "id": "filter",
+            "type": "code",
+            "value": null
+          },
+          "eventType": {
+            "id": "eventType",
+            "type": "dropdown",
+            "value": null
+          },
+          "operation": {
+            "id": "operation",
+            "type": "dropdown",
+            "value": "delete_rows_by_filter"
+          },
+          "sortBuilder": {
+            "id": "sortBuilder",
+            "type": "sort-builder",
+            "value": null
+          },
+          "watchColumns": {
+            "id": "watchColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "filterBuilder": {
+            "id": "filterBuilder",
+            "type": "filter-builder",
+            "value": {
+              "all": [
+                {
+                  "op": "in",
+                  "field": "source_line_id",
+                  "value": [
+                    "DA-01",
+                    "DA-02",
+                    "DA-03",
+                    "DA-04",
+                    "DB-01",
+                    "DB-02",
+                    "DB-03"
+                  ]
+                }
+              ]
+            }
+          },
+          "manualTableId": {
+            "id": "manualTableId",
+            "type": "short-input",
+            "value": null
+          },
+          "outputColumns": {
+            "id": "outputColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "tableSelector": {
+            "id": "tableSelector",
+            "type": "table-selector",
+            "value": "tbl_aec466f3278e4f4dab47040ca320e497"
+          },
+          "includeHeaders": {
+            "id": "includeHeaders",
+            "type": "switch",
+            "value": null
+          },
+          "triggerInstructions": {
+            "id": "triggerInstructions",
+            "type": "text",
+            "value": null
+          },
+          "manualConflictColumn": {
+            "id": "manualConflictColumn",
+            "type": "short-input",
+            "value": null
+          },
+          "conflictColumnSelector": {
+            "id": "conflictColumnSelector",
+            "type": "column-selector",
+            "value": null
+          }
+        },
+        "outputs": {
+          "message": {
+            "type": "string",
+            "description": "Status message"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether rows were deleted"
+          },
+          "deletedCount": {
+            "type": "number",
+            "description": "Number of rows deleted"
+          },
+          "deletedRowIds": {
+            "type": "array",
+            "description": "IDs of deleted rows"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {
+          "canonicalModes": {
+            "tableId": "basic",
+            "sortInput": "basic",
+            "filterInput": "basic",
+            "conflictColumn": "basic"
+          }
+        },
+        "locked": false
+      },
+      "46f01086-7334-4d10-b4aa-b057816a06d8": {
+        "id": "46f01086-7334-4d10-b4aa-b057816a06d8",
+        "type": "table_v2",
+        "name": "Remove Demo Reviews",
+        "position": {
+          "x": 1010,
+          "y": 150
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": null
+          },
+          "rows": {
+            "id": "rows",
+            "type": "code",
+            "value": null
+          },
+          "limit": {
+            "id": "limit",
+            "type": "short-input",
+            "value": 100
+          },
+          "order": {
+            "id": "order",
+            "type": "short-input",
+            "value": null
+          },
+          "rowId": {
+            "id": "rowId",
+            "type": "short-input",
+            "value": null
+          },
+          "cursor": {
+            "id": "cursor",
+            "type": "short-input",
+            "value": null
+          },
+          "filter": {
+            "id": "filter",
+            "type": "code",
+            "value": null
+          },
+          "eventType": {
+            "id": "eventType",
+            "type": "dropdown",
+            "value": null
+          },
+          "operation": {
+            "id": "operation",
+            "type": "dropdown",
+            "value": "delete_rows_by_filter"
+          },
+          "sortBuilder": {
+            "id": "sortBuilder",
+            "type": "sort-builder",
+            "value": null
+          },
+          "watchColumns": {
+            "id": "watchColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "filterBuilder": {
+            "id": "filterBuilder",
+            "type": "filter-builder",
+            "value": {
+              "all": [
+                {
+                  "op": "in",
+                  "field": "line_id",
+                  "value": [
+                    "DA-01",
+                    "DA-02",
+                    "DA-03",
+                    "DA-04",
+                    "DB-01",
+                    "DB-02",
+                    "DB-03"
+                  ]
+                }
+              ]
+            }
+          },
+          "manualTableId": {
+            "id": "manualTableId",
+            "type": "short-input",
+            "value": null
+          },
+          "outputColumns": {
+            "id": "outputColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "tableSelector": {
+            "id": "tableSelector",
+            "type": "table-selector",
+            "value": "tbl_5fec0a7537c74feda4d25ef12294af3a"
+          },
+          "includeHeaders": {
+            "id": "includeHeaders",
+            "type": "switch",
+            "value": null
+          },
+          "triggerInstructions": {
+            "id": "triggerInstructions",
+            "type": "text",
+            "value": null
+          },
+          "manualConflictColumn": {
+            "id": "manualConflictColumn",
+            "type": "short-input",
+            "value": null
+          },
+          "conflictColumnSelector": {
+            "id": "conflictColumnSelector",
+            "type": "column-selector",
+            "value": null
+          }
+        },
+        "outputs": {
+          "message": {
+            "type": "string",
+            "description": "Status message"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether rows were deleted"
+          },
+          "deletedCount": {
+            "type": "number",
+            "description": "Number of rows deleted"
+          },
+          "deletedRowIds": {
+            "type": "array",
+            "description": "IDs of deleted rows"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {
+          "canonicalModes": {
+            "tableId": "basic",
+            "sortInput": "basic",
+            "filterInput": "basic",
+            "conflictColumn": "basic"
+          }
+        },
+        "locked": false
+      },
+      "bde8f514-f240-4e4b-a0bb-2a013c7220a8": {
+        "id": "bde8f514-f240-4e4b-a0bb-2a013c7220a8",
+        "type": "table_v2",
+        "name": "Clear Demo Audits",
+        "position": {
+          "x": 1440,
+          "y": 162
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": "{\n  \"audit_decision\": \"\",\n  \"audit_cited\": \"\",\n  \"audit_record\": null\n}"
+          },
+          "rows": {
+            "id": "rows",
+            "type": "code",
+            "value": null
+          },
+          "limit": {
+            "id": "limit",
+            "type": "short-input",
+            "value": 100
+          },
+          "order": {
+            "id": "order",
+            "type": "short-input",
+            "value": null
+          },
+          "rowId": {
+            "id": "rowId",
+            "type": "short-input",
+            "value": null
+          },
+          "cursor": {
+            "id": "cursor",
+            "type": "short-input",
+            "value": null
+          },
+          "filter": {
+            "id": "filter",
+            "type": "code",
+            "value": null
+          },
+          "eventType": {
+            "id": "eventType",
+            "type": "dropdown",
+            "value": null
+          },
+          "operation": {
+            "id": "operation",
+            "type": "dropdown",
+            "value": "update_rows_by_filter"
+          },
+          "sortBuilder": {
+            "id": "sortBuilder",
+            "type": "sort-builder",
+            "value": null
+          },
+          "watchColumns": {
+            "id": "watchColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "filterBuilder": {
+            "id": "filterBuilder",
+            "type": "filter-builder",
+            "value": {
+              "all": [
+                {
+                  "op": "in",
+                  "field": "batch_id",
+                  "value": [
+                    "DEMO-A",
+                    "DEMO-B"
+                  ]
+                }
+              ]
+            }
+          },
+          "manualTableId": {
+            "id": "manualTableId",
+            "type": "short-input",
+            "value": null
+          },
+          "outputColumns": {
+            "id": "outputColumns",
+            "type": "dropdown",
+            "value": null
+          },
+          "tableSelector": {
+            "id": "tableSelector",
+            "type": "table-selector",
+            "value": "tbl_a66efcf7bc554077bad41ad1642c76d8"
+          },
+          "includeHeaders": {
+            "id": "includeHeaders",
+            "type": "switch",
+            "value": null
+          },
+          "triggerInstructions": {
+            "id": "triggerInstructions",
+            "type": "text",
+            "value": null
+          },
+          "manualConflictColumn": {
+            "id": "manualConflictColumn",
+            "type": "short-input",
+            "value": null
+          },
+          "conflictColumnSelector": {
+            "id": "conflictColumnSelector",
+            "type": "column-selector",
+            "value": null
+          }
+        },
+        "outputs": {
+          "message": {
+            "type": "string",
+            "description": "Status message"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether rows were updated"
+          },
+          "updatedCount": {
+            "type": "number",
+            "description": "Number of rows updated"
+          },
+          "updatedRowIds": {
+            "type": "array",
+            "description": "IDs of updated rows"
+          },
+          "ignoredColumns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keys of the written data that name no column of the table, which the write dropped. Empty when every key matched a column."
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {
+          "canonicalModes": {
+            "tableId": "basic",
+            "sortInput": "basic",
+            "filterInput": "basic",
+            "conflictColumn": "basic"
+          }
+        },
+        "locked": false
+      },
+      "16f27b0a-48f3-4f79-9c05-a239061dac97": {
+        "id": "16f27b0a-48f3-4f79-9c05-a239061dac97",
+        "type": "response",
+        "name": "Done",
+        "position": {
+          "x": 1870,
+          "y": 190
+        },
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "code",
+            "value": "{\n  \"precedents_removed\": <removedemoprecedents.deletedCount>,\n  \"reviews_removed\": <removedemoreviews.deletedCount>,\n  \"demo_lines_cleared\": <cleardemoaudits.updatedCount>\n}"
+          },
+          "status": {
+            "id": "status",
+            "type": "short-input",
+            "value": null
+          },
+          "headers": {
+            "id": "headers",
+            "type": "table",
+            "value": null
+          },
+          "dataMode": {
+            "id": "dataMode",
+            "type": "dropdown",
+            "value": "json"
+          },
+          "builderData": {
+            "id": "builderData",
+            "type": "response-format",
+            "value": null
+          }
+        },
+        "outputs": {
+          "data": {
+            "type": "json",
+            "description": "Response data"
+          },
+          "status": {
+            "type": "number",
+            "description": "HTTP status code"
+          },
+          "headers": {
+            "type": "json",
+            "description": "Response headers"
+          }
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "height": 0,
+        "advancedMode": false,
+        "errorEnabled": false,
+        "triggerMode": false,
+        "data": {},
+        "locked": false
+      }
+    },
+    "edges": [
+      {
+        "id": "a6a20652-39cb-48da-a9ec-6c12dc4b414c",
+        "source": "bde8f514-f240-4e4b-a0bb-2a013c7220a8",
+        "target": "16f27b0a-48f3-4f79-9c05-a239061dac97",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "014c4beb-4666-40ad-885a-e2a989247ccd",
+        "source": "f10aad76-c670-4b7b-b252-e8b865e2fc2e",
+        "target": "46f01086-7334-4d10-b4aa-b057816a06d8",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "5445a737-1d54-4495-9eb1-64c356f7cc6e",
+        "source": "46f01086-7334-4d10-b4aa-b057816a06d8",
+        "target": "bde8f514-f240-4e4b-a0bb-2a013c7220a8",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "d07950e2-2d7b-4225-8554-39abbc8bcfa7",
+        "source": "4aafff44-c8a7-4735-8dad-af9347540db9",
+        "target": "f10aad76-c670-4b7b-b252-e8b865e2fc2e",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      }
+    ],
+    "loops": {},
+    "parallels": {},
+    "variables": {},
+    "metadata": {
+      "name": "Expense Audit - Demo Reset",
+      "description": "Puts the live demo back to its starting point: removes precedents and review log entries learned from the demo lines (DA-xx, DB-xx) and clears the audit results on batches DEMO-A and DEMO-B. Never touches Team A, Team B or PREC-001.",
+      "exportedAt": "2026-12-11T06:03:37.068Z"
+    }
+  },
+  "referenceManifest": {
+    "version": 1,
+    "references": [
+      {
+        "kind": "table",
+        "sourceId": "tbl_aec466f3278e4f4dab47040ca320e497",
+        "required": false,
+        "occurrences": [
+          {
+            "blockId": "f10aad76-c670-4b7b-b252-e8b865e2fc2e",
+            "subBlockKey": "tableSelector",
+            "valuePath": [],
+            "positions": [
+              0
+            ],
+            "encoding": "scalar"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "sourceId": "tbl_5fec0a7537c74feda4d25ef12294af3a",
+        "required": false,
+        "occurrences": [
+          {
+            "blockId": "46f01086-7334-4d10-b4aa-b057816a06d8",
+            "subBlockKey": "tableSelector",
+            "valuePath": [],
+            "positions": [
+              0
+            ],
+            "encoding": "scalar"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "sourceId": "tbl_a66efcf7bc554077bad41ad1642c76d8",
+        "required": false,
+        "occurrences": [
+          {
+            "blockId": "bde8f514-f240-4e4b-a0bb-2a013c7220a8",
+            "subBlockKey": "tableSelector",
+            "valuePath": [],
+            "positions": [
+              0
+            ],
+            "encoding": "scalar"
+          }
+        ]
+      }
+    ]
+  }
+}

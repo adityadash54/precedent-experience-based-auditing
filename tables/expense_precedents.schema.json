@@ -1,0 +1,70 @@
+{
+  "columns": [
+    {
+      "name": "precedent_id",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "name": "modifies_clause",
+      "type": "string"
+    },
+    {
+      "name": "rule_text",
+      "type": "string"
+    },
+    {
+      "name": "conditions",
+      "type": "json"
+    },
+    {
+      "name": "outcome",
+      "type": "select",
+      "options": [
+        {
+          "id": "APPROVE",
+          "name": "APPROVE"
+        },
+        {
+          "id": "FLAG",
+          "name": "FLAG"
+        },
+        {
+          "id": "REJECT",
+          "name": "REJECT"
+        }
+      ]
+    },
+    {
+      "name": "scope",
+      "type": "string"
+    },
+    {
+      "name": "effective_date",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": "select",
+      "options": [
+        {
+          "id": "active",
+          "name": "active"
+        },
+        {
+          "id": "retired",
+          "name": "retired"
+        }
+      ]
+    },
+    {
+      "name": "source_line_id",
+      "type": "string"
+    },
+    {
+      "name": "created_by",
+      "type": "string"
+    }
+  ]
+}

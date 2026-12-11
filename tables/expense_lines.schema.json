@@ -1,0 +1,133 @@
+{
+  "columns": [
+    {
+      "name": "line_id",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "name": "batch_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "team",
+      "type": "string"
+    },
+    {
+      "name": "employee_id",
+      "type": "string"
+    },
+    {
+      "name": "employee_name",
+      "type": "string"
+    },
+    {
+      "name": "approver_id",
+      "type": "string"
+    },
+    {
+      "name": "txn_date",
+      "type": "string"
+    },
+    {
+      "name": "submitted_date",
+      "type": "string"
+    },
+    {
+      "name": "merchant",
+      "type": "string"
+    },
+    {
+      "name": "category",
+      "type": "select",
+      "options": [
+        {
+          "id": "client_meal",
+          "name": "client_meal"
+        },
+        {
+          "id": "team_meal",
+          "name": "team_meal"
+        },
+        {
+          "id": "travel_meal",
+          "name": "travel_meal"
+        },
+        {
+          "id": "lodging",
+          "name": "lodging"
+        },
+        {
+          "id": "airfare",
+          "name": "airfare"
+        },
+        {
+          "id": "rideshare",
+          "name": "rideshare"
+        },
+        {
+          "id": "parking",
+          "name": "parking"
+        },
+        {
+          "id": "mileage",
+          "name": "mileage"
+        },
+        {
+          "id": "office_supplies",
+          "name": "office_supplies"
+        },
+        {
+          "id": "software",
+          "name": "software"
+        },
+        {
+          "id": "client_gift",
+          "name": "client_gift"
+        },
+        {
+          "id": "other",
+          "name": "other"
+        }
+      ]
+    },
+    {
+      "name": "amount",
+      "type": "number"
+    },
+    {
+      "name": "currency",
+      "type": "string"
+    },
+    {
+      "name": "attendee_count",
+      "type": "number"
+    },
+    {
+      "name": "attendee_list",
+      "type": "string"
+    },
+    {
+      "name": "business_purpose",
+      "type": "string"
+    },
+    {
+      "name": "receipt_text",
+      "type": "string"
+    },
+    {
+      "name": "missing_receipt_affidavit",
+      "type": "boolean"
+    },
+    {
+      "name": "approval_ref",
+      "type": "string"
+    },
+    {
+      "name": "details",
+      "type": "json"
+    }
+  ]
+}

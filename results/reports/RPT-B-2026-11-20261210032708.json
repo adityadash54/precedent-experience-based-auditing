@@ -1,0 +1,65 @@
+{
+ "metrics": {
+  "eval": {
+   "misses": [],
+   "scored": 12,
+   "accuracy": 1,
+   "clean_lines": 8,
+   "by_case_type": {
+    "clean": {
+     "n": 8,
+     "correct": 8,
+     "accuracy": 1,
+     "lower_95": 0.676
+    },
+    "precedent": {
+     "n": 4,
+     "correct": 4,
+     "accuracy": 1,
+     "lower_95": 0.51
+    }
+   },
+   "clause_recall": 1,
+   "accuracy_lower_95": 0.757,
+   "false_alarms_on_clean": 0
+  },
+  "lines": 12,
+  "audited": 12,
+  "batch_id": "B-2026-11",
+  "decisions": {
+   "FLAG": 2,
+   "REJECT": 0,
+   "APPROVE": 10
+  },
+  "consistency": {
+   "rules_seen": 4,
+   "inconsistent_rules": 0
+  },
+  "human_queue": [],
+  "needs_human": 0,
+  "not_audited": [],
+  "previous_run": null,
+  "went_to_round2": 0,
+  "critic_objected_round1": 0,
+  "validator_errors_round1": 0,
+  "decision_not_most_severe_finding": 0
+ },
+ "inconsistencies": [],
+ "created_at": "2026-12-10T03:27:08.894Z",
+ "batch_id": "B-2026-11",
+ "report_id": "RPT-B-2026-11-20261210032708",
+ "decisions": {
+  "B-001": "APPROVE",
+  "B-002": "FLAG",
+  "B-003": "APPROVE",
+  "B-004": "APPROVE",
+  "B-005": "FLAG",
+  "B-006": "APPROVE",
+  "B-007": "APPROVE",
+  "B-008": "APPROVE",
+  "B-009": "APPROVE",
+  "B-010": "APPROVE",
+  "B-011": "APPROVE",
+  "B-012": "APPROVE"
+ }
+}

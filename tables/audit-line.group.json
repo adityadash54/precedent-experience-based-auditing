@@ -1,0 +1,33 @@
+{
+  "name": "Audit Line",
+  "type": "manual",
+  "workflowId": "<AUDIT_LINE_WORKFLOW_ID>",
+  "dependencies": {
+    "columns": [
+      "line_id"
+    ]
+  },
+  "inputMappings": [
+    {
+      "inputName": "line_id",
+      "columnName": "line_id"
+    }
+  ],
+  "outputs": [
+    {
+      "blockId": "<DECISION_BLOCK_ID>",
+      "path": "result",
+      "columnName": "audit_decision"
+    },
+    {
+      "blockId": "<CITED_CLAUSES_BLOCK_ID>",
+      "path": "result",
+      "columnName": "audit_cited"
+    },
+    {
+      "blockId": "<AUDIT_RECORD_BLOCK_ID>",
+      "path": "result",
+      "columnName": "audit_record"
+    }
+  ]
+}

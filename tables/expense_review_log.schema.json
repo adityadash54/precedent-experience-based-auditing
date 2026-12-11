@@ -1,0 +1,42 @@
+{
+  "columns": [
+    {
+      "name": "review_id",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "name": "line_id",
+      "type": "string"
+    },
+    {
+      "name": "batch_id",
+      "type": "string"
+    },
+    {
+      "name": "reviewer",
+      "type": "string"
+    },
+    {
+      "name": "auto_decision",
+      "type": "string"
+    },
+    {
+      "name": "final_decision",
+      "type": "string"
+    },
+    {
+      "name": "note",
+      "type": "string"
+    },
+    {
+      "name": "precedent_id",
+      "type": "string"
+    },
+    {
+      "name": "reviewed_at",
+      "type": "string"
+    }
+  ]
+}

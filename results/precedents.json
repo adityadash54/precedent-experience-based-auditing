@@ -1,0 +1,32 @@
+[
+ {
+  "conditions": {
+   "all": [
+    {
+     "op": "eq",
+     "fact": "category",
+     "value": "client_meal"
+    },
+    {
+     "op": "gt",
+     "fact": "per_person",
+     "value": 100
+    },
+    {
+     "op": "eq",
+     "fact": "attendee_list_present",
+     "value": true
+    }
+   ]
+  },
+  "status": "active",
+  "rule_text": "Client meals over $100 per person are approved when an attendee list is attached.",
+  "outcome": "APPROVE",
+  "source_line_id": "A-074",
+  "precedent_id": "PREC-001",
+  "effective_date": "2026-12-10",
+  "scope": "all",
+  "modifies_clause": "EXP-4.4",
+  "created_by": "Finance reviewer"
+ }
+]

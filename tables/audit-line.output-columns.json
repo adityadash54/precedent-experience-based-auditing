@@ -1,0 +1,14 @@
+[
+  {
+    "name": "audit_decision",
+    "type": "string"
+  },
+  {
+    "name": "audit_cited",
+    "type": "string"
+  },
+  {
+    "name": "audit_record",
+    "type": "json"
+  }
+]

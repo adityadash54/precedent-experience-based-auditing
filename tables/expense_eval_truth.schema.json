@@ -1,0 +1,66 @@
+{
+  "columns": [
+    {
+      "name": "line_id",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "name": "batch_id",
+      "type": "string"
+    },
+    {
+      "name": "expected_decision",
+      "type": "select",
+      "options": [
+        {
+          "id": "APPROVE",
+          "name": "APPROVE"
+        },
+        {
+          "id": "FLAG",
+          "name": "FLAG"
+        },
+        {
+          "id": "REJECT",
+          "name": "REJECT"
+        }
+      ]
+    },
+    {
+      "name": "expected_clauses",
+      "type": "string"
+    },
+    {
+      "name": "case_type",
+      "type": "select",
+      "options": [
+        {
+          "id": "planted",
+          "name": "planted"
+        },
+        {
+          "id": "decoy",
+          "name": "decoy"
+        },
+        {
+          "id": "clean",
+          "name": "clean"
+        },
+        {
+          "id": "injection",
+          "name": "injection"
+        },
+        {
+          "id": "precedent",
+          "name": "precedent"
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "type": "string"
+    }
+  ]
+}
