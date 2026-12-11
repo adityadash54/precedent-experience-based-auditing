@@ -67,11 +67,14 @@ These are the judgement clauses: EXP-2.2, EXP-2.4 (split purchases; code supplie
 |---|---|---|---|---|
 | Team A (before any precedent) | 200 | 200/200 | 98.1% | 0 |
 | Team B (after PREC-001) | 12 | 12/12 | 75.7% | 0 |
+| Demo Case A, approval gates (offline test, `tests/human_loop.js`) | 5 | 5/5 vs. the test's expected decisions | n/a | 2 (DA-03 `prompt_injection`, DA-HV `high_value`) |
+
+The demo row comes from the offline test, not a recorded Sim run. Fixed stand-ins replace the AI steps, and the five lines are scored against the decisions written in the test, not the answer key. Both held lines keep the auditor's decision as the proposal (DA-03 FLAG, DA-HV APPROVE) and are then signed off through Record Review. See [Verifying the human loop](#verifying-the-human-loop).
 
 Team A by case type: clean 158/158 (0 false alarms), planted violations 24/24, decoys 15/15, prompt injections 2/2, precedent source 1/1. Clause recall was 100%. The consistency check found 25 rules and 0 inconsistent decisions. The full reports are in `results/reports/`.
 
 **Read these numbers with care:**
-- These runs were recorded before the approval gates were added, so they show 0 lines sent to a human. With the gates, the Team A injection lines A-043 and A-128 would be held for sign-off. Their decisions (FLAG) do not change. No scored line is $2,500 or more.
+- The Team A and Team B runs were recorded before the approval gates were added, so they show 0 lines sent to a human. With the gates, the Team A injection lines A-043 and A-128 would be held for sign-off. Their decisions (FLAG) do not change. No scored line is $2,500 or more.
 - The data and the answer key were written by the same people who built the auditor. This tests the design, not real-world accuracy.
 - The **first** Team A run scored 198/200. Two airline tickets were flagged because the receipt showed the booking date rather than the travel date. The builder fixed the receipt-date check (it now uses the smallest gap across all dates on the receipt), and the second run scored 200/200. Both reports are included.
 - Some samples are tiny: 2 injection lines and 1 precedent source.
