@@ -21,23 +21,29 @@ const wilsonLower = (k, n) => {
 
 const audited = lines.filter((l) => l.audit_decision);
 const counts = { APPROVE: 0, FLAG: 0, REJECT: 0 };
-let needsHuman = 0, round2 = 0, criticObjected = 0, validatorErrors = 0, severityMismatch = 0;
+let needsHuman = 0, unresolvedN = 0, round2 = 0, criticObjected = 0, validatorErrors = 0, severityMismatch = 0;
 const decisions = {};
 const findingIndex = {}; // key -> { outcome -> [line_id] }
 const humanQueue = [];
+const approvalGates = {}; // gate -> count of lines held for human sign-off
 
 for (const l of audited) {
   const rec = parse(l.audit_record) || {};
   decisions[l.line_id] = l.audit_decision;
   counts[l.audit_decision] = (counts[l.audit_decision] || 0) + 1;
-  if (rec.needs_human) { needsHuman++; humanQueue.push({ line_id: l.line_id, reason: String(rec.reason || '').slice(0, 300) }); }
+  // Older records have no human_review: any needs_human there meant "unresolved".
+  const hr = rec.human_review || { unresolved: !!rec.needs_human, approval_required: [] };
+  const gates = (hr.approval_required || []).map((g) => g.gate);
+  if (hr.unresolved) unresolvedN++;
+  for (const g of gates) approvalGates[g] = (approvalGates[g] || 0) + 1;
+  if (rec.needs_human) { needsHuman++; humanQueue.push({ line_id: l.line_id, unresolved: !!hr.unresolved, approval_required: gates, reason: String(rec.reason || '').slice(0, 300) }); }
   if (rec.rounds === 2) round2++;
   const c1 = rec.critic && rec.critic.round1;
   if (c1 && c1.status !== 'converged') criticObjected++;
   const v = rec.validation || {};
   if ((v.round1 || []).length) validatorErrors++;
   const findings = rec.findings || [];
-  if (!rec.needs_human) {
+  if (!hr.unresolved) {
     const maxSev = findings.reduce((m, f) => Math.max(m, SEV[f.outcome] ?? 0), 0);
     if (maxSev !== SEV[l.audit_decision]) severityMismatch++;
   }
@@ -97,6 +103,8 @@ const metrics = {
   not_audited: lines.filter((l) => !l.audit_decision).map((l) => l.line_id),
   decisions: counts,
   needs_human: needsHuman,
+  needs_human_unresolved: unresolvedN,
+  approval_required_by_gate: approvalGates,
   human_queue: humanQueue,
   critic_objected_round1: criticObjected,
   went_to_round2: round2,

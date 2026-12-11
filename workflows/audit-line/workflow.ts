@@ -17,7 +17,7 @@ export default workflow(
   'Expense Audit - Audit Line',
   {
     description:
-      'Audits one expense line: deterministic batch and policy checks, AI receipt reading, classifier with clause citations, code validation, and a policy critic with the last word (max 2 rounds, then human review).',
+      'Audits one expense line: deterministic batch and policy checks, AI receipt reading, classifier with clause citations, code validation, and a policy critic with the last word (max 2 rounds, then human review). Approval gates always hold lines of $2,500+ and prompt-injection lines for human sign-off.',
   },
   () => {
     const start = trigger.start('Start', { inputFormat: { line_id: 'string' } })
